@@ -8,14 +8,12 @@ config = {}
 
 @app.route('/')
 def index():
-    return render_template('index.html')  # index.html — это вкладочный интерфейс
+    return render_template('index.html') 
 
 @app.route('/<path:subpath>')
 def serve_html(subpath):
-    # Поддержка вложенных путей (graphics/approved → templates/graphics/approved.html)
     template_path = f"{subpath}.html"
 
-    # Проверяем, есть ли файл в templates
     full_path = os.path.join(app.template_folder, template_path)
     if os.path.exists(full_path):
         return render_template(template_path, config=config)

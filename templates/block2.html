@@ -156,7 +156,6 @@
       });
     }
 
-    // Слушаем сообщения от родителя для смены темы
     window.addEventListener("message", (event) => {
       if (event.data && event.data.theme) {
         if (event.data.theme === "light") {

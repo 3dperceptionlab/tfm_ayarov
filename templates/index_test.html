@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>App</title>
-  <!-- Include the CesiumJS JavaScript and CSS files -->
+
   <script src="https://cesium.com/downloads/cesiumjs/releases/1.128/Build/Cesium/Cesium.js"></script>
   <link href="https://cesium.com/downloads/cesiumjs/releases/1.128/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
   <style>
@@ -14,7 +14,7 @@
       height: 100%;
       overflow: hidden;
     }
-    /* Панель фильтра */
+
     #polygonControls {
       position: absolute;
       top: 10px;
@@ -32,7 +32,7 @@
       margin-bottom: 5px;
       cursor: pointer;
     }
-    /* Панель кнопок перелёта */
+
     #flyButtons {
       position: absolute;
       top: 10px;
@@ -61,13 +61,11 @@
 <body>
   <div id="cesiumContainer"></div>
 
-  <!-- Панель фильтра -->
   <div id="polygonControls">
     <label><input type="checkbox" id="togglePolygon" checked> Показать полигон 1</label>
     <label><input type="checkbox" id="togglePolygon1" checked> Показать полигон 2</label>
   </div>
 
-  <!-- Панель кнопок перелёта -->
   <div id="flyButtons">
     <button id="flyPolygon1">📍 Полигон 1</button>
     <button id="flyPolygon2">📍 Полигон 2</button>
@@ -118,7 +116,6 @@
         }
       });
 
-      // Пример точки
       viewer.entities.add({
         name: "Statue of Liberty",
         position: Cesium.Cartesian3.fromDegrees(-74.0445, 40.6892),
@@ -130,7 +127,6 @@
         description: "<h2>Statue of Liberty</h2><p>Добро пожаловать!</p>"
       });
 
-      // Полигон 1
       const polygon = viewer.entities.add({
         name: 'Centro de Interpretación Parque Natural El Hondo',
         polygon: {
@@ -173,7 +169,6 @@
         }
       });
 
-      // Полигон 2
       const polygon1 = viewer.entities.add({
         name: 'Parque Natural de Las Lagunas de La Mata y Torrevieja',
         polygon: {
@@ -230,7 +225,6 @@
         }
       });
 
-      // Чекбоксы для показа/скрытия
       document.getElementById("togglePolygon").addEventListener("change", function() {
         polygon.show = this.checked;
       });
@@ -238,7 +232,6 @@
         polygon1.show = this.checked;
       });
 
-      // Кнопки перелёта
       document.getElementById("flyPolygon1").addEventListener("click", () => {
         viewer.flyTo(polygon);
       });
@@ -246,7 +239,6 @@
         viewer.flyTo(polygon1);
       });
 
-      // Начальный зум
       viewer.zoomTo(polygon);
     });
   </script>

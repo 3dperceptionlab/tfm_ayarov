@@ -21,7 +21,7 @@
       flex-direction: column;
       gap: 8px;
       z-index: 1000;
-      background-color: rgba(0,0,0,0.6); /* общий фон */
+      background-color: rgba(0,0,0,0.6); 
       padding: 6px;
       border-radius: 6px;
     }
@@ -158,7 +158,7 @@
       const viewerPolygons = [];
       const controlsContainer = document.getElementById("controlsContainer");
 
-      // 1. Найти максимальную ширину названия
+
       const temp = document.createElement("span");
       temp.style.visibility = "hidden";
       temp.style.position = "absolute";
@@ -191,7 +191,7 @@
 
         const label = document.createElement("span");
         label.className = "polygon-label";
-        label.style.width = maxWidth + "px"; // фиксируем ширину
+        label.style.width = maxWidth + "px";
         label.textContent = data.name;
         polygonControl.appendChild(label);
 
