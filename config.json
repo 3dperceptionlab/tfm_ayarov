@@ -1,0 +1,23 @@
+{
+    "name": "App_Aves",
+    "test": true,
+    "API_Cesium": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJmNzZiMjdmZC1hYzhmLTRhMjItOTEyNi1kZGQ5ZjE2MmUzZDEiLCJpZCI6MjgxMzIxLCJpYXQiOjE3NDExNzAzMjN9.huho2ppAetzw76nfZaDz0u-qAOV3H24bDKpjEmNlSI0",
+    "API_Google": "AIzaSyASS1XIC-Ab8qOe5N1TZbLwf-XevKok2Vo",
+    "Locations": [
+        {
+            "name": "Parque Natural de Las Lagunas de La Mata y Torrevieja",
+            "coordinates": [
+                38.01128965826, 
+                -0.70920278476132
+            ]
+        },
+        {
+            "name": "Centro de Interpretación Parque Natural El Hondo",
+            "coordinates": [
+                38.18194444, 
+                -0.7525
+            ]
+        }
+    ],
+    "Start_Location": 0
+}

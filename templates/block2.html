@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Block 2 - Graphics & Maps</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      background-color: #222;
+      color: white;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #222;
+      color: white;
+      padding: 10px;
+      overflow-y: auto;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .accordion {
+      background-color: #333;
+      color: white;
+      cursor: pointer;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      text-align: left;
+      outline: none;
+      font-size: 16px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .accordion:hover {
+      background-color: #444;
+    }
+
+    .panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease-out, background-color 0.3s;
+      background-color: #2a2a2a;
+    }
+
+    .panel a {
+      display: block;
+      padding: 8px 12px;
+      color: #ddd;
+      text-decoration: none;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .panel a:hover {
+      background-color: #555;
+    }
+
+    .content {
+      flex: 1;
+      background-color: #222;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s;
+    }
+
+    iframe {
+      flex: 1;
+      border: none;
+      background-color: #222;
+      transition: background-color 0.3s;
+    }
+
+    /* Светлая тема */
+    body.light-theme {
+      background-color: #f5f5f5;
+      color: #222;
+    }
+
+    body.light-theme .sidebar {
+      background-color: #ddd;
+      color: #222;
+    }
+
+    body.light-theme .accordion {
+      background-color: #eee;
+      color: #222;
+    }
+
+    body.light-theme .accordion:hover {
+      background-color: #ccc;
+    }
+
+    body.light-theme .panel {
+      background-color: #f5f5f5;
+    }
+
+    body.light-theme .panel a {
+      color: #222;
+    }
+
+    body.light-theme .panel a:hover {
+      background-color: #ccc;
+    }
+
+    body.light-theme .content {
+      background-color: #fff;
+    }
+
+    body.light-theme iframe {
+      background-color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <button class="accordion">Graphics</button>
+    <div class="panel">
+      <a href="/graphics/seasons" target="contentFrame">Top-10 species by Season</a>
+      <a href="/graphics/months" target="contentFrame">Top-10 species by Month</a>      
+      <a href="/graphics/approved" target="contentFrame">Approved Statistics</a>
+      <a href="/graphics/reviewed" target="contentFrame">Reviewed Statistics</a>
+      <a href="/graphics/sunkey_diagram" target="contentFrame">Observation Flow</a>
+      <a href="/graphics/observer_social_graph" target="contentFrame">Researcher Connection</a>
+    </div>
+
+    <button class="accordion">Maps</button>
+    <div class="panel">
+      <a href="/maps/bird_rarity_folium" target="contentFrame">Bird Rarity Map Filtered</a>
+      <a href="/maps/bird_rarity_plotly" target="contentFrame">Bird Rarity Map Sectioned</a>
+      <a href="/maps/observations" target="contentFrame">Observations Animated</a>
+      <a href="/maps/region" target="contentFrame">Top-10 Observation by Region</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <iframe name="contentFrame" src=""></iframe>
+  </div>
+
+  <script>
+    // Аккордеоны
+    const acc = document.getElementsByClassName("accordion");
+    for (let i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function () {
+        this.classList.toggle("active");
+        const panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+      });
+    }
+
+    // Слушаем сообщения от родителя для смены темы
+    window.addEventListener("message", (event) => {
+      if (event.data && event.data.theme) {
+        if (event.data.theme === "light") {
+          document.body.classList.add("light-theme");
+        } else {
+          document.body.classList.remove("light-theme");
+        }
+      }
+    }, false);
+  </script>
+
+</body>
+</html>

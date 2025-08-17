@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>App</title>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.128/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.128/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <style>
+    html, body, #cesiumContainer {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .controls {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1000;
+      background-color: rgba(0,0,0,0.6); /* общий фон */
+      padding: 6px;
+      border-radius: 6px;
+    }
+    .polygon-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .polygon-label {
+      color: white;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+    .icon-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <div class="controls" id="controlsContainer"></div>
+
+  <script type="module">
+    document.addEventListener("DOMContentLoaded", async () => {
+      const config = JSON.parse('{{ config | tojson | safe }}');
+      document.title = config.title;
+      Cesium.Ion.defaultAccessToken = config.API_Cesium;
+
+      const viewer = new Cesium.Viewer("cesiumContainer", {
+        timeline: false,
+        animation: false,
+        sceneModePicker: false,
+        baseLayerPicker: false
+      });
+      viewer.scene.skyAtmosphere.show = true;
+
+      const polygonsData = [
+        {
+          name: 'Centro de Interpretación Parque Natural El Hondo',
+          coordinates: [            
+            -0.7941932006303958, 38.18763604235191,  
+            -0.7937393842636966, 38.182281854952016, 
+            -0.787004258799819, 38.18204442974041, 
+            -0.76606530394106, 38.1695209865928, 
+            -0.7554449576927771, 38.16579262870295,
+            -0.7518156287930725, 38.16345507138717,
+            -0.7365956697595735, 38.16356582477266,
+            -0.7025182515871938, 38.16959173034432,
+            -0.7022632466268465, 38.17472695789562,
+            -0.7111070984440532, 38.17352722515435,
+            -0.7145299774192935, 38.17692075646688,
+            -0.7158361496007681, 38.18092734382946,
+            -0.7254113156040652, 38.18311932138478,
+            -0.7313356231907989, 38.186665820601114,
+            -0.7353382358769153, 38.18771301689457,
+            -0.7425197588896526, 38.193443852704874,
+            -0.7459137261291945, 38.195231259955605,
+            -0.7480434393995173, 38.20002548848447,
+            -0.7515449223580152, 38.20456458956688,
+            -0.7528084556853785, 38.20530219000297,
+            -0.7545399124223281, 38.20626735392636,
+            -0.759090255897114, 38.2072881382561,
+            -0.7606425582400613, 38.20808209530792,
+            -0.7659497353384702, 38.20884697456267,
+            -0.7717982392258969, 38.20816676350662,
+            -0.778909135120347, 38.20524518167658,
+            -0.7812579533309537, 38.20484519367226,
+            -0.7895308345510319, 38.19726170384983,
+            -0.7972450184353516, 38.1922845766247,
+            -0.7999817662301005, 38.18716472385058]
+        },
+        {
+          name: 'Parque Natural de Las Lagunas de La Mata y Torrevieja',
+          coordinates: [            
+            -0.6754966143931668, 38.010178949663555,
+            -0.6766677345231741, 38.011270978296295,
+            -0.6823302056655195, 38.013080511306946,
+            -0.6858345275373448, 38.01771912254105,
+            -0.6977600757177608, 38.0246730131521,
+            -0.7046986320125975, 38.02699093249443,
+            -0.7106794370455178, 38.03025151690469,
+            -0.7131924393162281, 38.03212943863903,
+            -0.7146778771358363, 38.03208890937168,
+            -0.7152069526910094, 38.03228732750144,
+            -0.718791393539558, 38.040135698509864,
+            -0.7153864691614464, 38.04410087649979,
+            -0.7148771958350407, 38.043676221786285,
+            -0.7134392256645596, 38.044124486196786,
+            -0.7134691737791914, 38.04490291763269,
+            -0.709071293233439, 38.04431009430235,
+            -0.705593484282226, 38.046435202809135,
+            -0.7052636611688201, 38.04657684631812,
+            -0.7001209894667834, 38.047945791037826,
+            -0.6989546695740287, 38.046387510274535,
+            -0.6972430638146497, 38.04616577775753,
+            -0.6952268808467535, 38.047298255398246,
+            -0.691789570856185, 38.04846426855186,
+            -0.6857671163124573, 38.04800823296933,
+            -0.6855265449888197, 38.048767141295926,
+            -0.6826392645654832, 38.04871750400578,
+            -0.681137023452458, 38.050438479203095,
+            -0.6780296620340858, 38.0507418850083,
+            -0.6768713797418335, 38.05020322799967,
+            -0.6716340692697578, 38.05077712189043,
+            -0.6710124566403218, 38.051518981061825,
+            -0.6707552408948341, 38.05236297038676,
+            -0.6667675210547785, 38.05190812071215,
+            -0.6664078745045765, 38.04923848494334,
+            -0.662256691269486, 38.046989593688366,
+            -0.6589929130306023, 38.04645752274939,
+            -0.6603650785798234, 38.038132973602586,
+            -0.6608427269652442, 38.03497201222015,
+            -0.660460673892712, 38.03429658410279,
+            -0.6566938249188891, 38.02815480970473,
+            -0.6562352698612223, 38.02695355434779,
+            -0.66178028215575, 38.014143538643864,
+            -0.6675933489804579, 38.01245715051653,
+            -0.6719573477940344, 38.009950833368066]
+        }
+      ];
+
+      const viewerPolygons = [];
+      const controlsContainer = document.getElementById("controlsContainer");
+
+      // 1. Найти максимальную ширину названия
+      const temp = document.createElement("span");
+      temp.style.visibility = "hidden";
+      temp.style.position = "absolute";
+      temp.style.whiteSpace = "nowrap";
+      temp.style.fontSize = "14px";
+      document.body.appendChild(temp);
+
+      let maxWidth = 0;
+      polygonsData.forEach(d => {
+        temp.textContent = d.name;
+        maxWidth = Math.max(maxWidth, temp.offsetWidth);
+      });
+      document.body.removeChild(temp);
+
+      polygonsData.forEach((data) => {
+        const polygon = viewer.entities.add({
+          name: data.name,
+          polygon: {
+            hierarchy: Cesium.Cartesian3.fromDegreesArray(data.coordinates),
+            material: Cesium.Color.RED.withAlpha(0.2),
+            outline: true,
+            outlineColor: Cesium.Color.BLACK,
+            outlineWidth: 2
+          }
+        });
+        viewerPolygons.push(polygon);
+
+        const polygonControl = document.createElement("div");
+        polygonControl.className = "polygon-controls";
+
+        const label = document.createElement("span");
+        label.className = "polygon-label";
+        label.style.width = maxWidth + "px"; // фиксируем ширину
+        label.textContent = data.name;
+        polygonControl.appendChild(label);
+
+        const eyeBtn = document.createElement("button");
+        eyeBtn.className = "icon-btn";
+        eyeBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="white">
+          <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>
+        </svg>`;
+        eyeBtn.onclick = () => {
+          polygon.show = !polygon.show;
+          if (polygon.show) {
+            eyeBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="white">
+              <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>
+            </svg>`;
+          } else {
+            eyeBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="white">
+              <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>
+              <line x1="1" y1="1" x2="23" y2="23" stroke="white" stroke-width="2"/>
+            </svg>`;
+          }
+        };
+        polygonControl.appendChild(eyeBtn);
+
+        const flyBtn = document.createElement("button");
+        flyBtn.className = "icon-btn";
+        flyBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="white">
+          <path d="M12 2l4 20-4-4-4 4z"/>
+        </svg>`;
+        flyBtn.onclick = () => viewer.flyTo(polygon);
+        polygonControl.appendChild(flyBtn);
+
+        controlsContainer.appendChild(polygonControl);
+      });
+
+      viewer.zoomTo(viewerPolygons);
+    });
+  </script>
+</body>
+</html>

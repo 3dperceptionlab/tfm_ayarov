@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>App</title>
+  <!-- Include the CesiumJS JavaScript and CSS files -->
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.128/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.128/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <style>
+    html, body, #cesiumContainer {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    /* Панель фильтра */
+    #polygonControls {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(30, 30, 30, 0.8);
+      padding: 10px;
+      border-radius: 8px;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      z-index: 999;
+    }
+    #polygonControls label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    /* Панель кнопок перелёта */
+    #flyButtons {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(30, 30, 30, 0.8);
+      padding: 10px;
+      border-radius: 8px;
+      z-index: 999;
+    }
+    #flyButtons button {
+      display: block;
+      background: #3f51b5;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    #flyButtons button:hover {
+      background: #5c6bc0;
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <!-- Панель фильтра -->
+  <div id="polygonControls">
+    <label><input type="checkbox" id="togglePolygon" checked> Показать полигон 1</label>
+    <label><input type="checkbox" id="togglePolygon1" checked> Показать полигон 2</label>
+  </div>
+
+  <!-- Панель кнопок перелёта -->
+  <div id="flyButtons">
+    <button id="flyPolygon1">📍 Полигон 1</button>
+    <button id="flyPolygon2">📍 Полигон 2</button>
+  </div>
+
+  <script type="module">
+    document.addEventListener("DOMContentLoaded", async () => {
+      const config = JSON.parse('{{ config | tojson | safe }}');
+      document.title = config.title;
+      Cesium.Ion.defaultAccessToken = config.API_Cesium;
+
+      const container = document.getElementById("cesiumContainer");
+      if (!container) {
+        console.error("Контейнер Cesium не найден!");
+        return;
+      }
+
+      const viewer = new Cesium.Viewer("cesiumContainer", {
+        timeline: false,
+        animation: false,
+        sceneModePicker: false,
+        baseLayerPicker: false,
+        geocoder: config.test ? Cesium.IonGeocodeProviderType.DEFAULT : Cesium.IonGeocodeProviderType.GOOGLE,
+        globe: config.test ? new Cesium.Globe(Cesium.Ellipsoid.default) : false
+      });
+
+      viewer.scene.skyAtmosphere.show = true;  
+
+      if (config.test === false) {
+        try {
+          const tileset = await Cesium.createGooglePhotorealistic3DTileset({
+            key: config.API_Google,
+            onlyUsingWithGoogleGeocoder: true,
+          });
+          viewer.scene.primitives.add(tileset);
+        } catch (error) {
+          console.error("Ошибка при загрузке Google Tiles:", error);
+        }
+      }
+
+      const StartLocationData = config.Locations[config.Start_Location];
+      viewer.scene.camera.setView({
+        destination: Cesium.Cartesian3.fromDegrees(StartLocationData.coordinates[1], StartLocationData.coordinates[0], 1000),
+        orientation: {
+          heading: Cesium.Math.toRadians(0.0),
+          pitch: Cesium.Math.toRadians(-30.0),
+          roll: 0.0,
+        }
+      });
+
+      // Пример точки
+      viewer.entities.add({
+        name: "Statue of Liberty",
+        position: Cesium.Cartesian3.fromDegrees(-74.0445, 40.6892),
+        billboard: {
+          image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/RedDot.svg",
+          width: 32,
+          height: 32
+        },
+        description: "<h2>Statue of Liberty</h2><p>Добро пожаловать!</p>"
+      });
+
+      // Полигон 1
+      const polygon = viewer.entities.add({
+        name: 'Centro de Interpretación Parque Natural El Hondo',
+        polygon: {
+          hierarchy: Cesium.Cartesian3.fromDegreesArray([
+            -0.7941932006303958, 38.18763604235191,  
+            -0.7937393842636966, 38.182281854952016, 
+            -0.787004258799819, 38.18204442974041, 
+            -0.76606530394106, 38.1695209865928, 
+            -0.7554449576927771, 38.16579262870295,
+            -0.7518156287930725, 38.16345507138717,
+            -0.7365956697595735, 38.16356582477266,
+            -0.7025182515871938, 38.16959173034432,
+            -0.7022632466268465, 38.17472695789562,
+            -0.7111070984440532, 38.17352722515435,
+            -0.7145299774192935, 38.17692075646688,
+            -0.7158361496007681, 38.18092734382946,
+            -0.7254113156040652, 38.18311932138478,
+            -0.7313356231907989, 38.186665820601114,
+            -0.7353382358769153, 38.18771301689457,
+            -0.7425197588896526, 38.193443852704874,
+            -0.7459137261291945, 38.195231259955605,
+            -0.7480434393995173, 38.20002548848447,
+            -0.7515449223580152, 38.20456458956688,
+            -0.7528084556853785, 38.20530219000297,
+            -0.7545399124223281, 38.20626735392636,
+            -0.759090255897114, 38.2072881382561,
+            -0.7606425582400613, 38.20808209530792,
+            -0.7659497353384702, 38.20884697456267,
+            -0.7717982392258969, 38.20816676350662,
+            -0.778909135120347, 38.20524518167658,
+            -0.7812579533309537, 38.20484519367226,
+            -0.7895308345510319, 38.19726170384983,
+            -0.7972450184353516, 38.1922845766247,
+            -0.7999817662301005, 38.18716472385058
+          ]),
+          material: Cesium.Color.RED.withAlpha(0.2),
+          outline: true,
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 2
+        }
+      });
+
+      // Полигон 2
+      const polygon1 = viewer.entities.add({
+        name: 'Parque Natural de Las Lagunas de La Mata y Torrevieja',
+        polygon: {
+          hierarchy: Cesium.Cartesian3.fromDegreesArray([
+            -0.6754966143931668, 38.010178949663555,
+            -0.6766677345231741, 38.011270978296295,
+            -0.6823302056655195, 38.013080511306946,
+            -0.6858345275373448, 38.01771912254105,
+            -0.6977600757177608, 38.0246730131521,
+            -0.7046986320125975, 38.02699093249443,
+            -0.7106794370455178, 38.03025151690469,
+            -0.7131924393162281, 38.03212943863903,
+            -0.7146778771358363, 38.03208890937168,
+            -0.7152069526910094, 38.03228732750144,
+            -0.718791393539558, 38.040135698509864,
+            -0.7153864691614464, 38.04410087649979,
+            -0.7148771958350407, 38.043676221786285,
+            -0.7134392256645596, 38.044124486196786,
+            -0.7134691737791914, 38.04490291763269,
+            -0.709071293233439, 38.04431009430235,
+            -0.705593484282226, 38.046435202809135,
+            -0.7052636611688201, 38.04657684631812,
+            -0.7001209894667834, 38.047945791037826,
+            -0.6989546695740287, 38.046387510274535,
+            -0.6972430638146497, 38.04616577775753,
+            -0.6952268808467535, 38.047298255398246,
+            -0.691789570856185, 38.04846426855186,
+            -0.6857671163124573, 38.04800823296933,
+            -0.6855265449888197, 38.048767141295926,
+            -0.6826392645654832, 38.04871750400578,
+            -0.681137023452458, 38.050438479203095,
+            -0.6780296620340858, 38.0507418850083,
+            -0.6768713797418335, 38.05020322799967,
+            -0.6716340692697578, 38.05077712189043,
+            -0.6710124566403218, 38.051518981061825,
+            -0.6707552408948341, 38.05236297038676,
+            -0.6667675210547785, 38.05190812071215,
+            -0.6664078745045765, 38.04923848494334,
+            -0.662256691269486, 38.046989593688366,
+            -0.6589929130306023, 38.04645752274939,
+            -0.6603650785798234, 38.038132973602586,
+            -0.6608427269652442, 38.03497201222015,
+            -0.660460673892712, 38.03429658410279,
+            -0.6566938249188891, 38.02815480970473,
+            -0.6562352698612223, 38.02695355434779,
+            -0.66178028215575, 38.014143538643864,
+            -0.6675933489804579, 38.01245715051653,
+            -0.6719573477940344, 38.009950833368066
+          ]),
+          material: Cesium.Color.RED.withAlpha(0.2),
+          outline: true,
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 2
+        }
+      });
+
+      // Чекбоксы для показа/скрытия
+      document.getElementById("togglePolygon").addEventListener("change", function() {
+        polygon.show = this.checked;
+      });
+      document.getElementById("togglePolygon1").addEventListener("change", function() {
+        polygon1.show = this.checked;
+      });
+
+      // Кнопки перелёта
+      document.getElementById("flyPolygon1").addEventListener("click", () => {
+        viewer.flyTo(polygon);
+      });
+      document.getElementById("flyPolygon2").addEventListener("click", () => {
+        viewer.flyTo(polygon1);
+      });
+
+      // Начальный зум
+      viewer.zoomTo(polygon);
+    });
+  </script>
+</body>
+</html>
