@@ -70,6 +70,19 @@
       });
       viewer.scene.skyAtmosphere.show = true;
 
+
+      if (config.test === false) {
+        try {
+          const tileset = await Cesium.createGooglePhotorealistic3DTileset({
+            key: config.API_Google,
+            onlyUsingWithGoogleGeocoder: true,
+          });
+          viewer.scene.primitives.add(tileset);
+        } catch (error) {
+          console.error("Ошибка при загрузке Google Tiles:", error);
+        }
+      }
+
       const polygonsData = [
         {
           name: 'Centro de Interpretación Parque Natural El Hondo',

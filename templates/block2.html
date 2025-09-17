@@ -11,7 +11,6 @@
       height: 100vh;
       background-color: #222;
       color: white;
-      transition: background-color 0.3s, color 0.3s;
     }
 
     .sidebar {
@@ -20,7 +19,6 @@
       color: white;
       padding: 10px;
       overflow-y: auto;
-      transition: background-color 0.3s, color 0.3s;
     }
 
     .accordion {
@@ -33,18 +31,43 @@
       text-align: left;
       outline: none;
       font-size: 16px;
-      transition: background-color 0.3s, color 0.3s;
     }
 
-    .accordion:hover {
+    .accordion:hover, .accordion.active {
       background-color: #444;
     }
 
     .panel {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.2s ease-out, background-color 0.3s;
+      transition: max-height 0.3s ease-out;
       background-color: #2a2a2a;
+    }
+
+    .panel-content {
+      padding: 8px;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0 4px;
+      font-size: 14px;
+    }
+
+    select {
+      width: 100%;
+      padding: 6px;
+      background-color: #333;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 4px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    select option {
+      background-color: #2a2a2a;
+      color: #fff;
     }
 
     .panel a {
@@ -52,11 +75,17 @@
       padding: 8px 12px;
       color: #ddd;
       text-decoration: none;
-      transition: background-color 0.3s, color 0.3s;
+      font-size: 14px;
     }
 
     .panel a:hover {
       background-color: #555;
+    }
+
+    .panel a.active-link {
+      background-color: #666;
+      color: #fff;
+      font-weight: bold;
     }
 
     .content {
@@ -64,17 +93,15 @@
       background-color: #222;
       display: flex;
       flex-direction: column;
-      transition: background-color 0.3s;
     }
 
     iframe {
       flex: 1;
       border: none;
       background-color: #222;
-      transition: background-color 0.3s;
     }
 
-    /* Светлая тема */
+    /* Light theme */
     body.light-theme {
       background-color: #f5f5f5;
       color: #222;
@@ -90,12 +117,28 @@
       color: #222;
     }
 
-    body.light-theme .accordion:hover {
+    body.light-theme .accordion:hover,
+    body.light-theme .accordion.active {
       background-color: #ccc;
     }
 
     body.light-theme .panel {
       background-color: #f5f5f5;
+    }
+
+    body.light-theme .panel-content {
+      background-color: #f5f5f5;
+    }
+
+    body.light-theme select {
+      background-color: #fff;
+      color: #222;
+      border: 1px solid #999;
+    }
+
+    body.light-theme select option {
+      background-color: #fff;
+      color: #222;
     }
 
     body.light-theme .panel a {
@@ -104,6 +147,11 @@
 
     body.light-theme .panel a:hover {
       background-color: #ccc;
+    }
+
+    body.light-theme .panel a.active-link {
+      background-color: #bbb;
+      font-weight: bold;
     }
 
     body.light-theme .content {
@@ -118,20 +166,45 @@
 <body>
 
   <div class="sidebar">
-    <button class="accordion">Graphics</button>
-    <div class="panel">
-      <a href="/graphics/seasons" target="contentFrame">Top-10 species by Season</a>
-      <a href="/graphics/months" target="contentFrame">Top-10 species by Month</a>      
-      <a href="/graphics/approved" target="contentFrame">Approved Statistics</a>
-      <a href="/graphics/reviewed" target="contentFrame">Reviewed Statistics</a>
-      <a href="/graphics/sunkey_diagram" target="contentFrame">Observation Flow</a>
-      <a href="/graphics/observer_social_graph" target="contentFrame">Researcher Connection</a>
+    <!-- Charts -->
+    <button class="accordion active">Charts</button>
+    <div class="panel" style="max-height: 1000px;">
+      <div class="panel-content">
+        <label for="spainCharts">Spain:</label>
+        <select id="spainCharts">
+          <option value="">-- Select a chart --</option>
+          <option value="/graphics/seasons">Top-10 species by Season</option>
+          <option value="/graphics/months">Top-10 species by Month</option>
+          <option value="/graphics/approved">Approved Statistics</option>
+          <option value="/graphics/reviewed">Reviewed Statistics</option>
+          <option value="/graphics/sunkey_diagram">Observation Flow</option>
+          <option value="/graphics/observer_social_graph">Researcher Connection</option>
+        </select>
+
+        <label for="elHondoCharts">Parque Natural El Hondo:</label>
+        <select id="elHondoCharts">
+          <option value="">-- Select a chart --</option>
+          <option value="/graphics/seasons_hondo">Top-10 species by Season</option>
+          <option value="/graphics/months_hondo">Top-10 species by Month</option>
+          <option value="/graphics/approved_hondo">Approved Statistics</option>
+          <option value="/graphics/reviewed_hondo">Reviewed Statistics</option>
+        </select>
+
+        <label for="lagunasCharts">Parque Natural de Las Lagunas:</label>
+        <select id="lagunasCharts">
+          <option value="">-- Select a chart --</option>
+          <option value="/graphics/seasons_lagunas">Top-10 species by Season</option>
+          <option value="/graphics/months_lagunas">Top-10 species by Month</option>
+          <option value="/graphics/approved_lagunas">Approved Statistics</option>
+          <option value="/graphics/reviewed_lagunas">Reviewed Statistics</option>
+        </select>
+      </div>
     </div>
 
-    <button class="accordion">Maps</button>
-    <div class="panel">
+    <!-- Maps -->
+    <button class="accordion active">Maps</button>
+    <div class="panel" style="max-height: 1000px;">
       <a href="/maps/bird_rarity_folium" target="contentFrame">Bird Rarity Map Filtered</a>
-      <a href="/maps/bird_rarity_plotly" target="contentFrame">Bird Rarity Map Sectioned</a>
       <a href="/maps/observations" target="contentFrame">Observations Animated</a>
       <a href="/maps/region" target="contentFrame">Top-10 Observation by Region</a>
     </div>
@@ -142,10 +215,10 @@
   </div>
 
   <script>
-    // Аккордеоны
-    const acc = document.getElementsByClassName("accordion");
-    for (let i = 0; i < acc.length; i++) {
-      acc[i].addEventListener("click", function () {
+    // Все аккордеоны
+    const acc = document.querySelectorAll(".accordion");
+    acc.forEach(button => {
+      button.addEventListener("click", function () {
         this.classList.toggle("active");
         const panel = this.nextElementSibling;
         if (panel.style.maxHeight) {
@@ -154,8 +227,45 @@
           panel.style.maxHeight = panel.scrollHeight + "px";
         }
       });
+    });
+
+    // Charts селекты
+    const chartSelects = [
+      document.getElementById("spainCharts"),
+      document.getElementById("elHondoCharts"),
+      document.getElementById("lagunasCharts")
+    ];
+
+    function bindSelects(selects, mapLinks) {
+      selects.forEach(select => {
+        select.addEventListener("change", function () {
+          if (this.value) {
+            document.querySelector("iframe[name='contentFrame']").src = this.value;
+            // сброс остальных селектов
+            selects.forEach(s => { if (s !== this) s.value = ""; });
+            // сброс карт
+            mapLinks.forEach(l => l.classList.remove("active-link"));
+          }
+        });
+      });
     }
 
+    // Maps ссылки
+    const mapLinks = document.querySelectorAll(".panel a");
+    mapLinks.forEach(link => {
+      link.addEventListener("click", function (e) {
+        document.querySelector("iframe[name='contentFrame']").src = this.href;
+        e.preventDefault();
+        mapLinks.forEach(l => l.classList.remove("active-link"));
+        this.classList.add("active-link");
+        chartSelects.forEach(s => s.value = "");
+      });
+    });
+
+    // Связываем Charts с Maps
+    bindSelects(chartSelects, mapLinks);
+
+    // --- Тема ---
     window.addEventListener("message", (event) => {
       if (event.data && event.data.theme) {
         if (event.data.theme === "light") {
@@ -165,6 +275,24 @@
         }
       }
     }, false);
+
+    // --- Дефолт: показываем Bird Rarity Map ---
+    window.addEventListener("DOMContentLoaded", () => {
+      const defaultUrl = "/maps/bird_rarity_folium";
+      const iframe = document.querySelector("iframe[name='contentFrame']");
+      iframe.src = defaultUrl;
+
+      // Подсветим соответствующую ссылку в Maps
+      const defaultLink = Array.from(document.querySelectorAll(".panel a"))
+        .find(a => a.getAttribute("href") === defaultUrl);
+      if (defaultLink) {
+        document.querySelectorAll(".panel a").forEach(l => l.classList.remove("active-link"));
+        defaultLink.classList.add("active-link");
+      }
+
+      // Сбросим селекты Charts (чтобы не казалось, что выбран график из Spain)
+      chartSelects.forEach(s => s.value = "");
+    });
   </script>
 
 </body>
